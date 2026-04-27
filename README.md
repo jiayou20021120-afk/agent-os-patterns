@@ -1,5 +1,7 @@
 # agent-os-patterns
 
+> [中文版 →](./README.zh.md)
+
 A Claude Code skill that codifies seven reusable design patterns for building AI agent products and systems — distilled from observing several mature agent codebases (Claude Code, OpenClaw, and a handful of commercial desktop agent products).
 
 If you're designing an agent that needs **state, memory, subagents, scheduled behavior, persona, or proactive presence**, this skill gives you a vetted shape for each piece.

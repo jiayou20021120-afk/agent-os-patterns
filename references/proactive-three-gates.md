@@ -1,5 +1,7 @@
 # Pattern 4 worked example: proactive behavior with three gates
 
+> [中文版 →](./proactive-three-gates.zh.md)
+
 This file expands Pattern 4 with concrete reference implementations and the operational details that make it work in production.
 
 ## The decision function

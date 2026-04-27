@@ -1,5 +1,7 @@
 # Persona / MOD Template (Pattern 6)
 
+> [中文版 →](./persona-template.zh.md)
+
 A generic, fill-in-the-blanks template for the "persona via prompt + many examples" pattern. Copy this, replace the `<...>` placeholders, expand the examples section to 30+ entries.
 
 ```markdown

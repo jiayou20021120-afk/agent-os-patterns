@@ -14,6 +14,8 @@ license: MIT
 
 # Agent OS Patterns
 
+> [中文版 →](./SKILL.zh.md)
+
 A distilled set of design patterns observed across mature agent systems (Claude Code, OpenClaw, several commercial desktop agent products). Use these when an agent needs to be more than a prompt — when it needs **state, identity, memory, subagents, scheduled behavior, and a relationship with the user that survives across sessions**.
 
 These patterns are not novel inventions. They're the *least surprising* set of choices that work, surfaced from watching multiple independent teams converge on the same shapes.
