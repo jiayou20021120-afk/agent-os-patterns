@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WorkItem",
+  "description": "Concrete schema for the work-item ↔ output-dir ↔ run triangle (Pattern 3). One file per task, lives at work-items/work_<id>.json.",
+  "type": "object",
+  "required": ["id", "scopeKey", "title", "status", "createdAt"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique work-item id. Convention: work_<unix_ms>_<short_random>",
+      "examples": ["work_1777184043708_ce3bd"]
+    },
+    "scopeKey": {
+      "type": "string",
+      "description": "Which scope/session/user this task belongs to. Lets you list tasks per scope.",
+      "examples": ["desktop:local", "team:acme:project:website"]
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable task title. Often used as the output directory name (sanitized).",
+      "examples": ["Generate thesis defense PPT", "Refactor authentication module"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Longer free-text description of what the user wants. Can be empty if title is self-explanatory."
+    },
+    "outputDir": {
+      "type": "string",
+      "description": "Absolute path to the directory where artifacts for this task live. Becomes cwd of any subagents spawned for this task.",
+      "examples": ["/Users/me/.myagent/outputs/Generate thesis defense PPT"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "completed", "failed", "cancelled"],
+      "description": "Current state of the work item. cancelled requires cancelReason; failed requires error info on linked runs."
+    },
+    "checklist": {
+      "type": "array",
+      "description": "Ordered steps the agent will work through. Each step has its own status — lets you see partial progress at a glance.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "status"],
+        "properties": {
+          "id": { "type": "string", "examples": ["step_1"] },
+          "label": { "type": "string", "examples": ["Draft outline", "Generate slides", "Visual QA"] },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "completed", "skipped", "failed"]
+          },
+          "notes": {
+            "type": "string",
+            "description": "Optional per-step note (e.g. what was actually done, why it was skipped)."
+          }
+        }
+      }
+    },
+    "linkedRuns": {
+      "type": "array",
+      "description": "All run ids that worked on this task (historical).",
+      "items": { "type": "string" }
+    },
+    "activeRunIds": {
+      "type": "array",
+      "description": "Subset of linkedRuns currently in flight.",
+      "items": { "type": "string" }
+    },
+    "linkedChecklistItemIds": {
+      "type": "array",
+      "description": "If the active run is targeting specific checklist steps, which ones.",
+      "items": { "type": "string" }
+    },
+    "artifacts": {
+      "type": "array",
+      "description": "Important files inside outputDir worth surfacing in the UI. Not exhaustive — just the ones the user should see first.",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind"],
+        "properties": {
+          "path": { "type": "string", "description": "Path relative to outputDir." },
+          "kind": { "type": "string", "examples": ["pptx", "pdf", "report", "code"] },
+          "label": { "type": "string", "description": "Display label." }
+        }
+      }
+    },
+    "createdAt": {
+      "type": "integer",
+      "description": "Unix ms when task was created."
+    },
+    "updatedAt": {
+      "type": "integer",
+      "description": "Unix ms of most recent state change."
+    },
+    "comment": {
+      "type": "string",
+      "description": "User-provided comment on the task. Editable from the UI; not modified by the agent without permission."
+    },
+    "cancelReason": {
+      "type": "string",
+      "description": "REQUIRED if status is cancelled. Sentence-long explanation in the user's language. Example: '图片生成三次均失败，用户决定跳过' / 'Image generation failed three times, user chose to skip.'"
+    }
+  },
+  "examples": [
+    {
+      "id": "work_1777181310755_7sgks",
+      "scopeKey": "desktop:local",
+      "title": "Generate thesis defense PPT",
+      "description": "Create a 14-16 slide thesis defense deck with academic styling.",
+      "outputDir": "/Users/me/.myagent/outputs/Generate thesis defense PPT",
+      "status": "in_progress",
+      "checklist": [
+        { "id": "step_1", "label": "Draft slide outline", "status": "completed" },
+        { "id": "step_2", "label": "Generate slides", "status": "in_progress" },
+        { "id": "step_3", "label": "Visual QA", "status": "pending" }
+      ],
+      "linkedRuns": ["run_1777181437500"],
+      "activeRunIds": ["run_1777181437500"],
+      "linkedChecklistItemIds": ["step_2"],
+      "artifacts": [],
+      "createdAt": 1777181310755,
+      "updatedAt": 1777181437531
+    },
+    {
+      "id": "work_1777178420689_vcta5",
+      "scopeKey": "desktop:local",
+      "title": "First-impression portrait",
+      "description": "Generate a stylized portrait based on early conversation.",
+      "outputDir": "/Users/me/.myagent/outputs/First-impression portrait",
+      "status": "cancelled",
+      "checklist": [],
+      "linkedRuns": [],
+      "activeRunIds": [],
+      "artifacts": [],
+      "createdAt": 1777178420689,
+      "updatedAt": 1777178981695,
+      "cancelReason": "Image generation failed three times, user chose to skip."
+    }
+  ]
+}
